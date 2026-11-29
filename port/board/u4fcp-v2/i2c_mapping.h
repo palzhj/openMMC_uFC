@@ -38,6 +38,7 @@ enum {
     /* on the RTM: I2C2 -> 0x70 ch5 -> TCA9548A 0x71 -> ... */
     CHIP_ID_RTM_MUX_1,      /**< TCA9548A 0x71, second mux level (RTM side) */
     CHIP_ID_RTM_UCD,        /**< UCD90124A 0x5B behind 0x70 ch5 -> 0x71 ch7 */
+    CHIP_ID_RTM_TCA9554,    /**< TCA9554 0x3C on the RTM bus, P7 = RTM_HANDLE */
     I2C_CHIP_CNT
 };
 

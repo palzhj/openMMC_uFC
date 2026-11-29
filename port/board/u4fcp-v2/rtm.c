@@ -41,6 +41,8 @@
 #include "rtm_sensors.h"
 #include "task_priorities.h"
 #include "ucd90xxx.h"
+#include "i2c.h"
+#include "i2c_mapping.h"
 #include "utils.h"
 
 extern ucd_data_t ucd_data[SDR_CH_COUNT];
@@ -55,8 +57,12 @@ extern ucd_data_t ucd_data[SDR_CH_COUNT];
 #define RTM_PROBE_INTERVAL_MS    1000    /* between FRU identification tries */
 #define RTM_PROBE_TRIES          3       /* tries before the module is left alone */
 #define RTM_CONFIG_DELAY_MS      10000   /* uRTM clock configuration window */
-#define RTM_HANDLE_CONFIRM       2       /* low RTM_INT_B passes before "open" */
+#define RTM_HANDLE_CONFIRM       2       /* two "open" reads (1 s apart) declare the handle open */
 #define RTM_POWER_TRIES          3       /* rail switch attempts before parking */
+#define RTM_UNPLUG_CONFIRM       3       /* high RTM_PS# polls before dropping SDR records */
+#define RTM_HANDLE_I2C_TIMEOUT_MS 100   /* bus-take timeout for the handle read */
+#define RTM_HANDLE_BIT          0x80    /* TCA9554 P7 = RTM_HANDLE */
+#define RTM_HANDLE_OPEN_LOW     0       /* 1 = handle-open drives the line low; here open = P7 HIGH */
 
 #define RTM_TASK_STACK           192     /* words */
 #define RTM_TASK_PRIORITY        tskRTMSENSORS_PRIORITY
@@ -86,6 +92,7 @@ static bool rtm_plug_known;
 static bool rtm_plug_last;
 static uint8_t rtm_tries;
 static uint8_t rtm_handle_confirm;
+static uint8_t rtm_unplug_confirm;   /* consecutive polls with RTM_PS# high */
 static TickType_t rtm_t_power;   /* plug-in delay start */
 static TickType_t rtm_t_probe;   /* next FRU probe / end of the settle window */
 static TickType_t rtm_ready_tick;/* end of the uRTM handle config window */
@@ -96,12 +103,35 @@ static bool rtm_ps_low(void)
   return gpio_read_pin(PIN_PORT(GPIO_RTM_PS_B), PIN_NUMBER(GPIO_RTM_PS_B)) == 0;
 }
 
-/* The uRTM drives RTM_INT_B low when its handle is open, and also while it is
- * not running.  Other RTMs drive the line from their own logic, so it only
- * means something on a module that identified as uRTM v2.3. */
-static bool rtm_int_b_low(void)
+/* RTM handle: read the RTM TCA9554 (0x3C) input port, bit 7 (P7 = RTM_HANDLE).
+ * The interrupt line (PA3 / RTM_INT_B) is no longer used: it also goes low when
+ * the TCA9554 is not running, which was read as a false "handle open".
+ *
+ * Returns 1 = handle open, 0 = handle closed, -1 = the TCA9554 was not
+ * accessible (delay and retry; never treated as "open"). */
+static int rtm_handle_read(void)
 {
-  return gpio_read_pin(PIN_PORT(GPIO_RTM_INT_B), PIN_NUMBER(GPIO_RTM_INT_B)) == 0;
+  uint8_t i2c_addr, i2c_interface;
+  uint8_t reg = 0x00;   /* TCA9554 Input Port register */
+  uint8_t val = 0;
+  uint8_t n;
+
+  if (i2c_take_by_chipid(CHIP_ID_RTM_TCA9554, &i2c_addr, &i2c_interface,
+                         pdMS_TO_TICKS(RTM_HANDLE_I2C_TIMEOUT_MS)) != pdTRUE) {
+    return -1;
+  }
+  n = xI2CMasterWriteRead(i2c_interface, i2c_addr, &reg, 1, &val, 1);
+  i2c_give(i2c_interface);
+  if (n != 1) {
+    return -1;
+  }
+
+  bool bit = (val & RTM_HANDLE_BIT) != 0;
+#if RTM_HANDLE_OPEN_LOW
+  return bit ? 0 : 1;   /* low = open */
+#else
+  return bit ? 1 : 0;   /* high = open */
+#endif
 }
 
 bool rtm_present(void)
@@ -195,15 +225,23 @@ static void rtm_power_off(void)
   log_printk("rtm", "RTM 12 V off");
 }
 
-/* uRTM only: after the clock configuration window a still-low RTM_INT_B means
- * the handle is open (two passes ride out the contact bounce). */
+/* uRTM only: after the clock configuration window, the handle is read from the
+ * RTM TCA9554 (0x3C) P7 once a second (RTM_PERIOD_MS).  Two consecutive "open"
+ * reads - the second a second later - ride out the contact bounce, so a single
+ * transient "open" is ignored.  A failed read (TCA9554 not accessible) skips
+ * this pass: it is not treated as an open handle, and the next poll retries. */
 static bool rtm_handle_open(TickType_t now)
 {
   if (rtm_ready_tick != 0 && (int32_t)(now - rtm_ready_tick) < 0) {
     rtm_handle_confirm = 0;
     return false;
   }
-  if (!rtm_int_b_low()) {
+
+  int open = rtm_handle_read();
+  if (open < 0) {
+    return false;   /* can't access: delay and retry next poll */
+  }
+  if (!open) {
     rtm_handle_confirm = 0;
     return false;
   }
@@ -246,16 +284,27 @@ static void rtm_step(void)
     log_printk("rtm", plugged ? "RTM plugged" : "RTM unplugged");
   }
 
+  /* Debounce an unplug: RTM_PS# is a mechanical pin and can bounce, and a
+   * transient glitch must not drop the FMC2/FMC3 records.  The MCH caches
+   * the module SDRs and only re-reads them on a FRU activation, so a record
+   * removed by a bounce is gone for the whole session. */
+  if (plugged) {
+    rtm_unplug_confirm = 0;
+  } else if (rtm_unplug_confirm < RTM_UNPLUG_CONFIRM) {
+    rtm_unplug_confirm++;
+  }
+
   /* Nothing to manage: no module, AMC payload down, or the module was
    * switched off on purpose (open handle / fault). */
   if (!plugged || !up || rtm_blocked) {
     rtm_power_off();
     rtm_sensors_unavailable();
-    if (!plugged && rtm_sensors_is_inserted()) {
-      /* Module gone (or never really there - RTM_PS# floats low on an empty
-       * slot): the FMC2/FMC3 records describe nothing, drop them so an AMC
-       * without an RTM does not advertise nine permanently unavailable
-       * monitors.  A module plugged later gets them back at identification. */
+    if (!plugged && rtm_unplug_confirm >= RTM_UNPLUG_CONFIRM &&
+        rtm_sensors_is_inserted()) {
+      /* Module confirmed gone (RTM_PS# high for several consecutive polls):
+       * the FMC2/FMC3 records describe nothing, drop them so an AMC without
+       * an RTM does not advertise nine permanently unavailable monitors.  A
+       * module plugged later gets them back at identification. */
       rtm_sensors_remove();
       log_printk("rtm", "no module present, RTM SDR records removed");
     }
@@ -328,16 +377,12 @@ static void rtm_step(void)
       rtm_state = RTM_UNMANAGED;
     } else if (++rtm_tries >= RTM_PROBE_TRIES) {
       log_printk("rtm", "FRU 0x55: no answer, RTM left unmanaged");
-      /* The records are created at boot whenever RTM_PS# looks plugged, but
-       * that pin floats low on an empty slot: without this removal an AMC
-       * with no RTM keeps advertising the nine FMC2/FMC3 monitors, forever
-       * "reading unavailable" (seen as 35 instead of 26 sensors, and as nine
-       * "ns" rows in dcs).  A real uRTM identifies itself above and keeps
-       * them; one that is plugged later gets them back on its identification. */
-      if (rtm_sensors_is_inserted()) {
-        rtm_sensors_remove();
-        log_printk("rtm", "no module identified, RTM SDR records removed");
-      }
+      /* A transient FRU read failure must not drop the FMC2/FMC3 records:
+       * the MCH caches the module SDRs and only re-reads them on a FRU
+       * activation, so a record removed here would be gone for the whole
+       * session.  Keep the records (already "reading unavailable") and only
+       * drop them on a confirmed unplug in rtm_step(). */
+      rtm_sensors_unavailable();
       rtm_state = RTM_UNMANAGED;
     } else {
       rtm_t_probe = now + pdMS_TO_TICKS(RTM_PROBE_INTERVAL_MS);
@@ -388,6 +433,7 @@ void rtm_init(void)
   rtm_12v_on = false;
   rtm_blocked = false;
   rtm_handle_confirm = 0;
+  rtm_unplug_confirm = 0;
   rtm_tries = 0;
   rtm_ready_tick = 0;
   rtm_t_probe = 0;

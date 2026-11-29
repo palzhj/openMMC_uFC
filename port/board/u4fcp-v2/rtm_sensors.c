@@ -50,7 +50,7 @@
 #define RTM_UCD_PAGE_12V        0
 
 #define RTM_UCD_TIMEOUT_TICKS   20      /* 20 ms to win the bus */
-#define RTM_SENSORS_PERIOD_MS   1000
+#define RTM_SENSORS_PERIOD_MS   5000    /* poll the RTM UCD at the AMC UCD scan rate */
 
 /* An opened handle bounces: the group is only dropped after the RTM stayed
  * absent for this many polls. */
@@ -514,6 +514,7 @@ static void rtm_sensors_update(const int32_t *milli)
 void rtm_sensors_poll(void)
 {
   int32_t milli[RTM_SENSORS_COUNT];
+  static TickType_t last_poll = 0;
 
   if (!rtm_sensors_is_inserted()) {
     return;
@@ -522,6 +523,14 @@ void rtm_sensors_poll(void)
   if (rtm_ucd_dead) {
     return;
   }
+
+  /* Throttle the monitor poll to the AMC UCD scan cadence (5 s): both polls
+   * share the one I2C2 bus, so do not pile onto it every second. */
+  TickType_t now = xTaskGetTickCount();
+  if ((now - last_poll) < pdMS_TO_TICKS(RTM_SENSORS_PERIOD_MS)) {
+    return;
+  }
+  last_poll = now;
 
   /* one immediate retry: a single NACK on the shared I2C2 bus (the AMC UCD
    * is polled from another task) must not hide the monitors */

@@ -38,7 +38,8 @@ i2c_chip_mapping_t i2c_chip_map[I2C_CHIP_CNT] = {
   [CHIP_ID_TPL0102_0]     = {I2C_BUS_POWER_ID,  0x56},
   /* RTM: 0x70 ch5 -> TCA9548A 0x71 (ch7) -> UCD90124A 0x5B */
   [CHIP_ID_RTM_MUX_1]     = {I2C_BUS_RTM_ID,    RTM_MUX_1_ADDR},
-  [CHIP_ID_RTM_UCD]       = {I2C_BUS_RTM_ID,    0x5B}
+  [CHIP_ID_RTM_UCD]       = {I2C_BUS_RTM_ID,    0x5B},
+  [CHIP_ID_RTM_TCA9554]   = {I2C_BUS_RTM_ID,    0x3C}
 };
 
 bool i2c_set_mux_bus(uint8_t bus_id, i2c_mux_state_t *i2c_mux, int8_t new_state)

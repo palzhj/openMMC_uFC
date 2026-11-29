@@ -1,0 +1,58 @@
+// u4FCP-v2 AMC-side RTM manager state machine (port/board/u4fcp-v2/rtm.c)
+// One pass per RTM_PERIOD_MS (1000 ms) in vTaskRtm().
+//
+// Solid   : normal flow (plugged && payload-up && !blocked)
+// Dashed  : the top-of-loop gate, checked from every state before the switch:
+//             - RTM_PS# high (unplug)   -> RTM_OFF
+//             - rtm_blocked             -> RTM_OFF
+//             - payload rails down      -> RTM_WAIT_AMC
+digraph rtm_fsm {
+  rankdir=LR; bgcolor="white"; nodesep=0.3; ranksep=0.7;
+  node [shape=box, style="rounded", fontname="Helvetica", fontsize=10];
+  edge [fontname="Helvetica", fontsize=8];
+
+  start [shape=point, width=0.05, label=""];
+
+  off  [label="RTM_OFF\nno power"];
+  wait [label="RTM_WAIT_AMC\nplugged, waiting for\npayload rails"];
+  power [label="RTM_POWER\n1 s plug-in delay"];
+  settle [label="RTM_SETTLE\n5 s RTM MCU startup\n(bus untouched)"];
+  ident [label="RTM_IDENTIFY\nFRU probes (<=3)"];
+  managed [label="RTM_MANAGED\nuRTM v2.3\nmonitors + handle/fault"];
+  unmng [label="RTM_UNMANAGED\nparked, 12 V on\n(left alone)"];
+
+  /* ---- entry ---- */
+  start -> off [label="boot / reset"];
+
+  /* ---- normal flow ---- */
+  off  -> power [label="plugged && payload_up"];
+  wait -> power [label="payload_up"];
+  power -> settle [label="1 s && 12 V on OK"];
+  power -> power [label="12 V fail, retry"];
+  power -> unmng  [label="12 V fail x3"];
+  settle -> ident [label="5 s elapsed"];
+  ident -> ident [label="no answer, retry (1 s)"];
+  ident -> managed [label="FRU = uRTM v2.3\n(insert SDR)"];
+  ident -> unmng [label="FRU = other\n(remove SDR)"];
+  ident -> unmng [label="no answer x3\n(keep SDR, unavailable)"];
+  managed -> managed [label="poll sensors (1 s)"];
+  managed -> off [label="handle open /\npower fault\n(rtm_blocked=1)", color=red, fontcolor=red];
+
+  /* ---- top-of-loop gate (dashed, from any state) ---- */
+  edge [style=dashed, color=gray];
+  off -> off [label="unplug /\nblocked"];
+  wait -> off [label="unplug /\nblocked"];
+  power -> off [label="unplug /\nblocked"];
+  settle -> off [label="unplug /\nblocked"];
+  ident -> off [label="unplug /\nblocked"];
+  managed -> off [label="unplug"];
+  unmng -> off [label="unplug /\nblocked"];
+
+  edge [style=dashed, color=blue];
+  power -> wait [label="payload down"];
+  settle -> wait [label="payload down"];
+  ident -> wait [label="payload down"];
+  managed -> wait [label="payload down"];
+  unmng -> wait [label="payload down"];
+  off -> wait [label="payload down\n(plugged)"];
+}
