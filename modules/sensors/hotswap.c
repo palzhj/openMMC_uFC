@@ -58,7 +58,7 @@ static bool hotswap_get_handle_status( uint8_t *state )
     falling = (falling << 1) | !pin_read | 0x80;
     rising = (rising << 1) | pin_read | 0x80;
 
-    if ( (falling == 0x83) || (rising == 0x83) ) {   /* 2 consecutive reads (1 s @ 500 ms) */
+    if ( (falling == 0x87) || (rising == 0x87) ) {   /* 3 consecutive reads (1 s apart) */
         *state = pin_read;
         return true;
     }
@@ -115,7 +115,7 @@ void vTaskHotSwap( void *Parameters )
 #endif
 
     TickType_t xLastWakeTime;
-    const TickType_t xFrequency = 500;   /* 500 ms */
+    const TickType_t xFrequency = 1000;   /* 1 s */
 
     /* Perform hotswap first read */
     while (!hotswap_get_handle_status( &new_state_amc ) );

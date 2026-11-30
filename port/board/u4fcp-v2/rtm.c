@@ -57,7 +57,7 @@ extern ucd_data_t ucd_data[SDR_CH_COUNT];
 #define RTM_PROBE_INTERVAL_MS    1000    /* between FRU identification tries */
 #define RTM_PROBE_TRIES          3       /* tries before the module is left alone */
 #define RTM_CONFIG_DELAY_MS      10000   /* uRTM clock configuration window */
-#define RTM_HANDLE_CONFIRM       2       /* two "open" reads (1 s apart) declare the handle open */
+#define RTM_HANDLE_CONFIRM       3       /* three "open" reads (1 s apart) declare the handle open */
 #define RTM_POWER_TRIES          3       /* rail switch attempts before parking */
 #define RTM_UNPLUG_CONFIRM       3       /* high RTM_PS# polls before dropping SDR records */
 #define RTM_HANDLE_I2C_TIMEOUT_MS 100   /* bus-take timeout for the handle read */
@@ -226,10 +226,11 @@ static void rtm_power_off(void)
 }
 
 /* uRTM only: after the clock configuration window, the handle is read from the
- * RTM TCA9554 (0x3C) P7 once a second (RTM_PERIOD_MS).  Two consecutive "open"
- * reads - the second a second later - ride out the contact bounce, so a single
- * transient "open" is ignored.  A failed read (TCA9554 not accessible) skips
- * this pass: it is not treated as an open handle, and the next poll retries. */
+ * RTM TCA9554 (0x3C) P7 once a second (RTM_PERIOD_MS).  Three consecutive "open"
+ * reads - one a second apart - ride out the contact bounce, so one or two
+ * transient "open" samples are ignored.  A failed read (TCA9554 not accessible)
+ * skips this pass: it is not treated as an open handle, and the next poll
+ * retries. */
 static bool rtm_handle_open(TickType_t now)
 {
   if (rtm_ready_tick != 0 && (int32_t)(now - rtm_ready_tick) < 0) {
