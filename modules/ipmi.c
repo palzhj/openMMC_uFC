@@ -38,6 +38,7 @@
 #endif
 #include "port.h"
 #include "task_priorities.h"
+#include "utils.h"
 #include "led.h"
 #include "payload.h"
 #include "uart_debug.h"
@@ -318,6 +319,8 @@ IPMI_HANDLER(ipmi_picmg_cmd_fru_control, NETFN_GRPEXT, IPMI_PICMG_CMD_FRU_CONTRO
     uint8_t len = rsp->data_len = 0;
     uint8_t fru_id = req->data[1];
     uint8_t fru_ctl = req->data[2];
+
+    log_printk("ipmi", "FRU ctl: fru=%d ctl=0x%02x", fru_id, fru_ctl);
 
     rsp->completion_code = IPMI_CC_OK;
 

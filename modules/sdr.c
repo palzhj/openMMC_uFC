@@ -493,6 +493,13 @@ IPMI_HANDLER(ipmi_se_get_sensor_reading, NETFN_SE, IPMI_GET_SENSOR_READING_CMD, 
     }
 
     if (vTaskHotSwap_Handle != NULL && cur_sensor->task_handle != NULL && *(cur_sensor->task_handle) == vTaskHotSwap_Handle) {
+        /* Instrumentation: log the hot-swap state mask on change, so a false
+         * "handle open" read by the MCH is visible in the log. */
+        static uint16_t last_hs_rv = 0xFFFF;
+        if (cur_sensor->readout_value != last_hs_rv) {
+            log_printk("ipmi", "HS read rv=0x%02x", (unsigned)cur_sensor->readout_value);
+            last_hs_rv = cur_sensor->readout_value;
+        }
         rsp->data[len++] = 0x00;
         rsp->data[len++] = cur_sensor->event_scan;
         /* Current State Mask */

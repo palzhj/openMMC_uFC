@@ -58,7 +58,11 @@ static bool hotswap_get_handle_status( uint8_t *state )
     falling = (falling << 1) | !pin_read | 0x80;
     rising = (rising << 1) | pin_read | 0x80;
 
-    if ( (falling == 0x87) || (rising == 0x87) ) {   /* 3 consecutive reads (1 s apart) */
+    /* 3 consecutive same-state reads.  Mask the low 3 bits (not == 0x87) so the
+     * condition stays TRUE for the 4th, 5th... consecutive read; == 0x87 only
+     * matched the exact 3rd read, after which the shift moved to 0x8f and the
+     * handle state was never reported again (readout_value stuck at 0x00). */
+    if ( ((falling & 0x07) == 0x07) || ((rising & 0x07) == 0x07) ) {
         *state = pin_read;
         return true;
     }
@@ -143,14 +147,16 @@ void vTaskHotSwap( void *Parameters )
         }
 
         if ( new_state_amc ^ old_state_amc ) {
-            if ( new_state_amc == 0 ) {
-                log_printk("hs", "AMC handle pressed");
-            } else {
-                printf("AMC Hotswap handle released!\n");
-            }
+            /* Instrumentation: log the raw PA0 level and the sensor bitmask so a
+             * false "handle open" (IPMI/bitmask glitch) can be told apart from a
+             * real handle toggle (PA0 actually changing). */
+            log_printk("hs", "AMC handle %s (PA0=%d, rv=0x%02x)",
+                       (new_state_amc == 0) ? "pressed" : "released",
+                       new_state_amc, hotswap_amc_sensor->readout_value);
             if ( hotswap_send_event( hotswap_amc_sensor, new_state_amc ) == ipmb_error_success ) {
                 hotswap_set_mask_bit( HOTSWAP_AMC, 1 << new_state_amc );
                 hotswap_clear_mask_bit( HOTSWAP_AMC, 1 << (!new_state_amc) );
+                log_printk("hs", "AMC handle rv now 0x%02x", hotswap_amc_sensor->readout_value);
                 old_state_amc = new_state_amc;
             }
             if (standalone_mode) {
