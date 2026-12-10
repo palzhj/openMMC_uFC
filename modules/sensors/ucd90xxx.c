@@ -676,6 +676,15 @@ void vTaskUCD(void *Parameters)
           /* A failed transfer is not "0 V / 0 A": keep the previous reading
            * and only declare the sensor unavailable after several cycles
            * (a bus contention with the host tools clears up by itself). */
+          if (data_ptr->fail_count == 0)
+          {
+            /* First transfer failure: capture the I2C2 line state so a stuck
+             * bus (SDA/SCL held low) can be told apart from an unpowered UCD
+             * (SDA free, no ACK). */
+            log_printk("ucd", "UCD 0x%02x transfer starting to fail (I2C2 SDA=%d SCL=%d)",
+                       data_ptr->chipid,
+                       gpio_read_pin(GPIOB, 11), gpio_read_pin(GPIOB, 10));
+          }
           if (data_ptr->fail_count < UCD_FAIL_LIMIT)
           {
             data_ptr->fail_count++;
@@ -685,8 +694,9 @@ void vTaskUCD(void *Parameters)
           {
             sensor_disable(ucd_sensor);
             ucd_sensor->state = 0x20;      /* IPMI: reading unavailable */
-            log_printk("ucd", "UCD 0x%02x not answering, sensor #%u unavailable",
+            log_printk("ucd", "UCD 0x%02x not answering (I2C2 SDA=%d SCL=%d), sensor #%u unavailable",
                        data_ptr->chipid,
+                       gpio_read_pin(GPIOB, 11), gpio_read_pin(GPIOB, 10),
                        (unsigned)((SDR_type_01h_t *)ucd_sensor->sdr)->sensornum);
           }
           continue;       /* no state/event evaluation on a stale value */

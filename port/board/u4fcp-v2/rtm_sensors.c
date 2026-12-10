@@ -51,6 +51,7 @@
 
 #define RTM_UCD_TIMEOUT_TICKS   20      /* 20 ms to win the bus */
 #define RTM_SENSORS_PERIOD_MS   5000    /* poll the RTM UCD at the AMC UCD scan rate */
+#define RTM_SENSORS_PHASE_OFFSET_MS  2500   /* half a period: poll out of phase with the AMC UCD scan */
 
 /* An opened handle bounces: the group is only dropped after the RTM stayed
  * absent for this many polls. */
@@ -527,7 +528,18 @@ void rtm_sensors_poll(void)
   /* Throttle the monitor poll to the AMC UCD scan cadence (5 s): both polls
    * share the one I2C2 bus, so do not pile onto it every second. */
   TickType_t now = xTaskGetTickCount();
-  if ((now - last_poll) < pdMS_TO_TICKS(RTM_SENSORS_PERIOD_MS)) {
+  TickType_t period = pdMS_TO_TICKS(RTM_SENSORS_PERIOD_MS);
+
+  /* First poll, or first poll after a gap (e.g. the RTM was re-inserted):
+   * anchor the 5 s cadence half a period out of phase with the AMC UCD scan
+   * task, so the two pollers sharing I2C2 never contend on the same 5 s
+   * boundary. */
+  if (last_poll == 0 || (now - last_poll) >= 2 * period) {
+    TickType_t phase = pdMS_TO_TICKS(RTM_SENSORS_PHASE_OFFSET_MS);
+    last_poll = now - ((now + period - phase) % period);
+  }
+
+  if ((now - last_poll) < period) {
     return;
   }
   last_poll = now;
