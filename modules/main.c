@@ -163,6 +163,18 @@ int main( void )
 
     ipmb_addr = get_ipmb_addr( );
 
+#ifdef MODULE_UART_DEBUG
+    /* The MMC's own IPMB address comes straight from the backplane GA pins:
+     * print it (and the AMC slot it decodes to) so a console log can always
+     * be tied back to the physical slot, whatever the UART cabling. */
+    if (ipmb_addr == IPMB_ADDR_DISCONNECTED || ipmb_addr < 0x70) {
+        log_printk("boot", "AMC address: not connected (GA=0x%02x)", ipmb_addr);
+    } else {
+        log_printk("boot", "AMC address: IPMB 0x%02x (slot %u)",
+                   ipmb_addr, (unsigned)((ipmb_addr - 0x70) >> 1));
+    }
+#endif
+
     ram_report("start");
 #ifdef MODULE_FRU
     fru_init(FRU_AMC);
