@@ -57,10 +57,27 @@ bool i2c_take_by_interface( uint8_t i2c_interface, uint32_t timeout )
     return false;
 }
 
+/**
+ * @brief Board hook: may this bus be selected right now?
+ *
+ * Default: always.  A board whose I2C mux crosses power domains (the mux is on
+ * management power while some down-stream channels sit on the payload rails)
+ * overrides this to keep the bus away from the unpowered channels.
+ */
+__attribute__((weak)) bool i2c_bus_allowed( uint8_t bus_id )
+{
+    ( void )bus_id;
+    return true;
+}
+
 bool i2c_take_by_busid( uint8_t bus_id, uint8_t *i2c_interface, TickType_t timeout )
 {
     i2c_mux_state_t *p_i2c_mux = NULL;
     i2c_bus_mapping_t *p_i2c_bus = &i2c_bus_map[bus_id];
+
+    if ( !i2c_bus_allowed( bus_id ) ) {
+        return false;
+    }
 
     uint8_t tmp_interface_id = i2c_bus_map[bus_id].i2c_interface;
 

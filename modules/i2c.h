@@ -115,6 +115,19 @@ bool i2c_take_by_interface( uint8_t i2c_interface, uint32_t timeout );
 bool i2c_take_by_chipid( uint8_t chip_id, uint8_t *i2c_address, uint8_t * i2c_interface,  TickType_t timeout );
 
 /**
+ * @brief Board hook: may this logical bus be selected in the current state?
+ *
+ * Called by i2c_take_by_busid() before touching the bus.  Boards whose mux
+ * crosses power domains override it (weak default always allows, see i2c.c).
+ *
+ * @param bus_id Logical bus ID
+ *
+ * @retval true The bus may be used now
+ * @retval false Access refused (caller sees a failed transfer)
+ */
+bool i2c_bus_allowed( uint8_t bus_id );
+
+/**
  * @brief Release the previously gained I2C bus
  *
  * @param i2c_interface Physical I2C bus ID

@@ -232,6 +232,14 @@ void vTaskPayload( void *pvParameters );
  */
 void payload_init( void );
 
+/**
+ * @brief Is the payload 3V3 (DCDC output, IO +3.3V) within its critical range?
+ *
+ * Used by the I2C mux interlock: the mux itself is on management power while
+ * the payload channels only have their pull-ups when this rail is up.
+ */
+uint8_t dcdc_check_pgood( void );
+
 #ifdef MODULE_HPM
 
 #define PAYLOAD_HPM_PAGE_SIZE    256

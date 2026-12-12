@@ -1,6 +1,7 @@
 #include "i2c.h"
 #include "i2c_mapping.h"
 #include "port.h"
+#include "payload.h"
 
 // Data Fields: i2c_interface, state, semaphore
 i2c_mux_state_t i2c_mux[I2C_MUX_CNT] = {
@@ -96,4 +97,29 @@ bool i2c_rtm_mux_select( uint8_t i2c_interface )
 
   /* xI2CMasterWrite returns the number of bytes written (1 = success) */
   return xI2CMasterWrite( i2c_interface, RTM_MUX_1_ADDR, &tca_channel, 1 ) == 1;
+}
+
+/**
+ * @brief I2C interlock for the MP_3V3 <-> payload 3V3 power boundary.
+ *
+ * The TCA9548A (U59) itself is powered from MP_3V3, but every down-stream
+ * channel except ch7 (power) - FMC0/FMC1 (0/1), the clock (2), firefly (3),
+ * the FPGA (4), the RTM (5) and DDR4 (6) - has its pull-ups and devices on
+ * the payload 3V3.  With MP up and the payload off, selecting one of those
+ * channels divides SDA/SCL into the undefined region (~1.65 V) or clamps them
+ * through the ESD diodes (~0.7 V), wedging I2C2 until the payload powers up.
+ *
+ * Until the payload PGOOD is latched (the payload state machine leaves the
+ * POWER_GOOD_WAIT state) only the always-powered ch7 may be switched to; the
+ * buses that do not select a channel at all are always fine.
+ */
+bool i2c_bus_allowed( uint8_t bus_id )
+{
+  if ( dcdc_check_pgood() ) {
+    return true;        /* payload 3V3 up: every channel is safe */
+  }
+  if ( i2c_bus_map[bus_id].mux_bus == -1 ) {
+    return true;        /* no channel select (the mux itself / unmapped) */
+  }
+  return i2c_bus_map[bus_id].mux_bus == i2c_bus_map[I2C_BUS_POWER_ID].mux_bus;
 }
