@@ -240,6 +240,14 @@ void payload_init( void );
  */
 uint8_t dcdc_check_pgood( void );
 
+/**
+ * @brief Latched by the payload task: payload 3V3 (DCDC output) is up.
+ *
+ * Read by the I2C mux interlock; kept a plain flag so it can be tested from
+ * inside i2c_take_by_busid() without touching the SDR list.
+ */
+extern uint8_t payload_3v3_up;
+
 #ifdef MODULE_HPM
 
 #define PAYLOAD_HPM_PAGE_SIZE    256

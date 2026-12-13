@@ -115,7 +115,7 @@ bool i2c_rtm_mux_select( uint8_t i2c_interface )
  */
 bool i2c_bus_allowed( uint8_t bus_id )
 {
-  if ( dcdc_check_pgood() ) {
+  if ( payload_3v3_up ) {
     return true;        /* payload 3V3 up: every channel is safe */
   }
   if ( i2c_bus_map[bus_id].mux_bus == -1 ) {

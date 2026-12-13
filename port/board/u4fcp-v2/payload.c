@@ -564,6 +564,10 @@ mmc_err clock_configuration(const uint8_t clk_cfg[16])
 #endif
 
 EventGroupHandle_t amc_payload_evt = NULL;
+/* Latched by the payload task: is the payload 3V3 (DCDC output) up?  Kept as
+ * a plain flag so the I2C interlock can test it from inside i2c_take_by_busid()
+ * without walking the SDR list on every transfer. */
+uint8_t payload_3v3_up = 0;
 #ifdef MODULE_RTM
 EventGroupHandle_t rtm_payload_evt = NULL;
 #endif
@@ -903,6 +907,16 @@ void vTaskPayload(void *pvParameters)
     }
 
     state = new_state;
+
+    /* Publish the "payload up" state for the I2C mux interlock.  The payload
+     * channels (ch0..6) are only safe once the payload 3V3 has come up; the
+     * state machine reaches CLK_SETUP only after the DCDC PGOOD.  Everything
+     * else (NO_POWER / POWER_GOOD_WAIT / SWITCHING_OFF / QUIESCED) leaves the
+     * payload channels unpowered, so the interlock must keep I2C2 on ch7. */
+    payload_3v3_up = (state == PAYLOAD_STATE_CLK_SETUP ||
+                      state == PAYLOAD_STATE_FPGA_SETUP ||
+                      state == PAYLOAD_FPGA_ON) ? 1u : 0u;
+
     vTaskDelayUntil(&xLastWakeTime, pdMS_TO_TICKS(PAYLOAD_BASE_DELAY));
   }
 }
