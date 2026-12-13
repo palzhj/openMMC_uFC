@@ -748,6 +748,17 @@ void vTaskPayload(void *pvParameters)
     DCDC_good = 1;
 #endif
 
+    /* Publish the payload-3V3 state for the I2C mux interlock.  The payload
+     * channels (ch0..6) are only safe once the DCDC output is good; they are
+     * unpowered in NO_POWER, while the rail ramps, and when it drops.
+     *
+     * This must be the DCDC PGOOD, not the state-machine state: config_jtag()
+     * (TCA9554 on ch4) runs during POWER_GOOD_WAIT, before the state moves to
+     * CLK_SETUP, and it needs ch4 accessible.  Keep it a plain flag because
+     * i2c_take_by_busid() reads it in the hot path and must never walk the
+     * SDR list; DCDC_good is read here where the SDR is ready. */
+    payload_3v3_up = DCDC_good;
+
     switch (state)
     {
 
@@ -907,16 +918,6 @@ void vTaskPayload(void *pvParameters)
     }
 
     state = new_state;
-
-    /* Publish the "payload up" state for the I2C mux interlock.  The payload
-     * channels (ch0..6) are only safe once the payload 3V3 has come up; the
-     * state machine reaches CLK_SETUP only after the DCDC PGOOD.  Everything
-     * else (NO_POWER / POWER_GOOD_WAIT / SWITCHING_OFF / QUIESCED) leaves the
-     * payload channels unpowered, so the interlock must keep I2C2 on ch7. */
-    payload_3v3_up = (state == PAYLOAD_STATE_CLK_SETUP ||
-                      state == PAYLOAD_STATE_FPGA_SETUP ||
-                      state == PAYLOAD_FPGA_ON) ? 1u : 0u;
-
     vTaskDelayUntil(&xLastWakeTime, pdMS_TO_TICKS(PAYLOAD_BASE_DELAY));
   }
 }
