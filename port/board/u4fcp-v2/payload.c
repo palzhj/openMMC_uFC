@@ -225,7 +225,7 @@ uint8_t payload_check_pgood()
   SDR_type_01h_t *sdr;
   extern const SDR_type_01h_t SDR_AMC_12V;
   /* Iterate through the SDR Table to find all the ucd90xxx entries */
-  for (p_sensor = sdr_head; (p_sensor != NULL) || (p_sensor->task_handle == NULL); p_sensor = p_sensor->next)
+  for (p_sensor = sdr_head; p_sensor != NULL; p_sensor = p_sensor->next)
   {
     if (p_sensor->sdr == &SDR_AMC_12V)
     {
@@ -245,7 +245,7 @@ uint8_t dcdc_check_pgood()
   SDR_type_01h_t *sdr;
   extern const SDR_type_01h_t SDR_AMC_IO_3V3;
   /* Iterate through the SDR Table to find all the ucd90xxx entries */
-  for (p_sensor = sdr_head; (p_sensor != NULL) || (p_sensor->task_handle == NULL); p_sensor = p_sensor->next)
+  for (p_sensor = sdr_head; p_sensor != NULL; p_sensor = p_sensor->next)
   {
     if (p_sensor->sdr == &SDR_AMC_IO_3V3)
     {
