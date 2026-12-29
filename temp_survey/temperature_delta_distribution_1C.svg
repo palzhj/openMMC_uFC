@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 500" width="1080" height="500" font-family="DejaVu Sans, Noto Sans, Arial, sans-serif">
+<rect width="1080" height="500" fill="#fbfaf7"/>
+<text x="64" y="30" font-size="20" font-weight="600" fill="#1f2a2e">u4FCP-v2 RTM − AMC temperature difference</text>
+<text x="64" y="50" font-size="12" fill="#5d6a70">RTM TEMP UCD − TEMP UCD per board · n=64 · mean 5.0 °C · median 5.25 °C · range -5.5–19 °C · 1 °C bins · dashed: mean (dark) / median (light)</text>
+<text x="64" y="74" font-size="11.5" fill="#5d6a70">Negative = RTM cooler than AMC; AMC1 excluded (no RTM), 2 AMC7 slots not detected.</text>
+<line x1="64" y1="408.0" x2="1056" y2="408.0" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="412.0" font-size="11" text-anchor="end" fill="#6b767c">0</text>
+<line x1="64" y1="344.0" x2="1056" y2="344.0" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="348.0" font-size="11" text-anchor="end" fill="#6b767c">2</text>
+<line x1="64" y1="280.0" x2="1056" y2="280.0" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="284.0" font-size="11" text-anchor="end" fill="#6b767c">4</text>
+<line x1="64" y1="216.0" x2="1056" y2="216.0" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="220.0" font-size="11" text-anchor="end" fill="#6b767c">6</text>
+<line x1="64" y1="152.0" x2="1056" y2="152.0" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="156.0" font-size="11" text-anchor="end" fill="#6b767c">8</text>
+<line x1="64" y1="88.0" x2="1056" y2="88.0" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="92.0" font-size="11" text-anchor="end" fill="#6b767c">10</text>
+<rect x="68.2" y="376.0" width="29.8" height="32.0" fill="#6d28d9" rx="1.5"/>
+<text x="83.1" y="372.0" font-size="10" text-anchor="middle" fill="#334148">1</text>
+<rect x="182.7" y="312.0" width="29.8" height="96.0" fill="#6d28d9" rx="1.5"/>
+<text x="197.5" y="308.0" font-size="10" text-anchor="middle" fill="#334148">3</text>
+<rect x="220.8" y="344.0" width="29.8" height="64.0" fill="#6d28d9" rx="1.5"/>
+<text x="235.7" y="340.0" font-size="10" text-anchor="middle" fill="#334148">2</text>
+<rect x="259.0" y="344.0" width="29.8" height="64.0" fill="#6d28d9" rx="1.5"/>
+<text x="273.8" y="340.0" font-size="10" text-anchor="middle" fill="#334148">2</text>
+<rect x="297.1" y="344.0" width="29.8" height="64.0" fill="#6d28d9" rx="1.5"/>
+<text x="312.0" y="340.0" font-size="10" text-anchor="middle" fill="#334148">2</text>
+<rect x="335.3" y="184.0" width="29.8" height="224.0" fill="#6d28d9" rx="1.5"/>
+<text x="350.2" y="180.0" font-size="10" text-anchor="middle" fill="#334148">7</text>
+<rect x="373.4" y="248.0" width="29.8" height="160.0" fill="#6d28d9" rx="1.5"/>
+<text x="388.3" y="244.0" font-size="10" text-anchor="middle" fill="#334148">5</text>
+<rect x="411.6" y="344.0" width="29.8" height="64.0" fill="#6d28d9" rx="1.5"/>
+<text x="426.5" y="340.0" font-size="10" text-anchor="middle" fill="#334148">2</text>
+<rect x="449.7" y="184.0" width="29.8" height="224.0" fill="#6d28d9" rx="1.5"/>
+<text x="464.6" y="180.0" font-size="10" text-anchor="middle" fill="#334148">7</text>
+<rect x="487.9" y="344.0" width="29.8" height="64.0" fill="#6d28d9" rx="1.5"/>
+<text x="502.8" y="340.0" font-size="10" text-anchor="middle" fill="#334148">2</text>
+<rect x="526.0" y="152.0" width="29.8" height="256.0" fill="#6d28d9" rx="1.5"/>
+<text x="540.9" y="148.0" font-size="10" text-anchor="middle" fill="#334148">8</text>
+<rect x="564.2" y="184.0" width="29.8" height="224.0" fill="#6d28d9" rx="1.5"/>
+<text x="579.1" y="180.0" font-size="10" text-anchor="middle" fill="#334148">7</text>
+<rect x="602.4" y="248.0" width="29.8" height="160.0" fill="#6d28d9" rx="1.5"/>
+<text x="617.2" y="244.0" font-size="10" text-anchor="middle" fill="#334148">5</text>
+<rect x="640.5" y="280.0" width="29.8" height="128.0" fill="#6d28d9" rx="1.5"/>
+<text x="655.4" y="276.0" font-size="10" text-anchor="middle" fill="#334148">4</text>
+<rect x="678.7" y="376.0" width="29.8" height="32.0" fill="#6d28d9" rx="1.5"/>
+<text x="693.5" y="372.0" font-size="10" text-anchor="middle" fill="#334148">1</text>
+<rect x="716.8" y="344.0" width="29.8" height="64.0" fill="#6d28d9" rx="1.5"/>
+<text x="731.7" y="340.0" font-size="10" text-anchor="middle" fill="#334148">2</text>
+<rect x="755.0" y="376.0" width="29.8" height="32.0" fill="#6d28d9" rx="1.5"/>
+<text x="769.8" y="372.0" font-size="10" text-anchor="middle" fill="#334148">1</text>
+<rect x="793.1" y="344.0" width="29.8" height="64.0" fill="#6d28d9" rx="1.5"/>
+<text x="808.0" y="340.0" font-size="10" text-anchor="middle" fill="#334148">2</text>
+<rect x="1022.0" y="376.0" width="29.8" height="32.0" fill="#6d28d9" rx="1.5"/>
+<text x="1036.9" y="372.0" font-size="10" text-anchor="middle" fill="#334148">1</text>
+<line x1="482.8" y1="88" x2="482.8" y2="408" stroke="#334148" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="493.2" y1="88" x2="493.2" y2="408" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="64.0" y1="408" x2="64.0" y2="412" stroke="#b8b2a4"/>
+<text x="64.0" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 64.0 424)">-6</text>
+<line x1="102.2" y1="408" x2="102.2" y2="412" stroke="#b8b2a4"/>
+<text x="102.2" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 102.2 424)">-5</text>
+<line x1="140.3" y1="408" x2="140.3" y2="412" stroke="#b8b2a4"/>
+<text x="140.3" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 140.3 424)">-4</text>
+<line x1="178.5" y1="408" x2="178.5" y2="412" stroke="#b8b2a4"/>
+<text x="178.5" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 178.5 424)">-3</text>
+<line x1="216.6" y1="408" x2="216.6" y2="412" stroke="#b8b2a4"/>
+<text x="216.6" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 216.6 424)">-2</text>
+<line x1="254.8" y1="408" x2="254.8" y2="412" stroke="#b8b2a4"/>
+<text x="254.8" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 254.8 424)">-1</text>
+<line x1="292.9" y1="408" x2="292.9" y2="412" stroke="#b8b2a4"/>
+<text x="292.9" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 292.9 424)">0</text>
+<line x1="331.1" y1="408" x2="331.1" y2="412" stroke="#b8b2a4"/>
+<text x="331.1" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 331.1 424)">1</text>
+<line x1="369.2" y1="408" x2="369.2" y2="412" stroke="#b8b2a4"/>
+<text x="369.2" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 369.2 424)">2</text>
+<line x1="407.4" y1="408" x2="407.4" y2="412" stroke="#b8b2a4"/>
+<text x="407.4" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 407.4 424)">3</text>
+<line x1="445.5" y1="408" x2="445.5" y2="412" stroke="#b8b2a4"/>
+<text x="445.5" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 445.5 424)">4</text>
+<line x1="483.7" y1="408" x2="483.7" y2="412" stroke="#b8b2a4"/>
+<text x="483.7" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 483.7 424)">5</text>
+<line x1="521.8" y1="408" x2="521.8" y2="412" stroke="#b8b2a4"/>
+<text x="521.8" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 521.8 424)">6</text>
+<line x1="560.0" y1="408" x2="560.0" y2="412" stroke="#b8b2a4"/>
+<text x="560.0" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 560.0 424)">7</text>
+<line x1="598.2" y1="408" x2="598.2" y2="412" stroke="#b8b2a4"/>
+<text x="598.2" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 598.2 424)">8</text>
+<line x1="636.3" y1="408" x2="636.3" y2="412" stroke="#b8b2a4"/>
+<text x="636.3" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 636.3 424)">9</text>
+<line x1="674.5" y1="408" x2="674.5" y2="412" stroke="#b8b2a4"/>
+<text x="674.5" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 674.5 424)">10</text>
+<line x1="712.6" y1="408" x2="712.6" y2="412" stroke="#b8b2a4"/>
+<text x="712.6" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 712.6 424)">11</text>
+<line x1="750.8" y1="408" x2="750.8" y2="412" stroke="#b8b2a4"/>
+<text x="750.8" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 750.8 424)">12</text>
+<line x1="788.9" y1="408" x2="788.9" y2="412" stroke="#b8b2a4"/>
+<text x="788.9" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 788.9 424)">13</text>
+<line x1="827.1" y1="408" x2="827.1" y2="412" stroke="#b8b2a4"/>
+<text x="827.1" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 827.1 424)">14</text>
+<line x1="865.2" y1="408" x2="865.2" y2="412" stroke="#b8b2a4"/>
+<text x="865.2" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 865.2 424)">15</text>
+<line x1="903.4" y1="408" x2="903.4" y2="412" stroke="#b8b2a4"/>
+<text x="903.4" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 903.4 424)">16</text>
+<line x1="941.5" y1="408" x2="941.5" y2="412" stroke="#b8b2a4"/>
+<text x="941.5" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 941.5 424)">17</text>
+<line x1="979.7" y1="408" x2="979.7" y2="412" stroke="#b8b2a4"/>
+<text x="979.7" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 979.7 424)">18</text>
+<line x1="1017.8" y1="408" x2="1017.8" y2="412" stroke="#b8b2a4"/>
+<text x="1017.8" y="424" font-size="9.5" fill="#5d6a70" text-anchor="end" transform="rotate(-55 1017.8 424)">19</text>
+<text x="560.0" y="466" font-size="12" text-anchor="middle" fill="#5d6a70">RTM − AMC temperature difference (°C), 1 °C bins</text>
+</svg>

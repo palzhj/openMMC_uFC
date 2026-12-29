@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>u4FCP-v2 temperature survey — 6 crates</title>
+<style>
+:root { --ink:#1f2a2e; --muted:#5d6a70; --line:#e3dfd5; --paper:#fbfaf7; --teal:#0f766e; --amber:#b45309; }
+* { box-sizing:border-box; }
+body { margin:0; background:#f3f0e8; color:var(--ink); font:14px/1.55 "DejaVu Sans", "Noto Sans", Arial, sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:32px 28px 48px; background:var(--paper); }
+h1 { font-size:26px; margin:0 0 4px; letter-spacing:-.01em; }
+h2 { font-size:17px; margin:34px 0 12px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+.sub { color:var(--muted); margin:0 0 22px; }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 8px; }
+.card { border:1px solid var(--line); border-radius:8px; padding:12px 14px; background:#fff; }
+.card .k { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.06em; }
+.card .v { font-size:24px; font-weight:600; margin-top:2px; }
+.card .d { color:var(--muted); font-size:12px; }
+figure { margin:0; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:#fbfaf7; }
+figure + figure { margin-top:14px; }
+figcaption { padding:8px 12px; font-size:12px; color:var(--muted); border-top:1px solid var(--line); background:#fff; }
+svg { display:block; width:100%; height:auto; }
+table { border-collapse:collapse; width:100%; margin:10px 0; font-size:13px; background:#fff; }
+th,td { border:1px solid var(--line); padding:6px 9px; text-align:right; }
+th { background:#f0ece2; font-weight:600; }
+td:first-child,th:first-child { text-align:left; }
+td.mono { font-family:"DejaVu Sans Mono", monospace; font-size:12px; }
+.raw { font-size:12px; }
+.raw td { padding:4px 8px; }
+.raw td:first-child { font-family:"DejaVu Sans Mono", monospace; }
+.miss { color:#b91c1c; font-weight:600; }
+.note { border-left:3px solid var(--amber); background:#fff7ed; padding:10px 14px; margin:12px 0; border-radius:0 6px 6px 0; }
+ul { margin:8px 0 8px 18px; padding:0; }
+li { margin:3px 0; }
+code { font-family:"DejaVu Sans Mono", monospace; font-size:12.5px; background:#f0ece2; padding:1px 4px; border-radius:3px; }
+.links a { color:var(--teal); }
+@media print { body { background:#fff; } main { max-width:none; padding:0; } }
+</style></head>
+<body><main>
+<h1>u4FCP-v2 temperature survey</h1>
+<p class="sub">Six crates (NAT-MCH <code>crate1–crate6</code>) · 12 AMC slots each · collected 2026-12-29T19:51:22+08:00 via telnet <code>show_sensorinfo 5…16</code> · AMC sensor <code>TEMP UCD</code>, RTM sensor <code>RTM TEMP UCD</code></p>
+
+<div class="cards">
+  <div class="card"><div class="k">AMC readings</div><div class="v">70 / 72</div><div class="d">mean 29.5 °C · 25–35 °C</div></div>
+  <div class="card"><div class="k">RTM readings</div><div class="v">64 / 72</div><div class="d">mean 34.4 °C · 21–45 °C</div></div>
+  <div class="card"><div class="k">All valid readings</div><div class="v">134</div><div class="d">mean 31.8 °C · median 31.0 °C</div></div>
+</div>
+
+<h2>Distribution — 2 °C bins</h2>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" font-family="DejaVu Sans, Noto Sans, Arial, sans-serif">
+<rect width="960" height="340" fill="#fbfaf7"/>
+<text x="64" y="24" font-size="16" font-weight="600" fill="#1f2a2e">AMC temperature — TEMP UCD</text>
+<text x="64" y="42" font-size="12" fill="#5d6a70">n=70 · mean 29.5 °C · median 29.5 °C · range 25–35 °C · 2 °C bins</text>
+<line x1="64" y1="288.0" x2="936" y2="288.0" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="292.0" font-size="11" text-anchor="end" fill="#6b767c">0</text>
+<line x1="64" y1="241.2" x2="936" y2="241.2" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="245.2" font-size="11" text-anchor="end" fill="#6b767c">6</text>
+<line x1="64" y1="194.4" x2="936" y2="194.4" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="198.4" font-size="11" text-anchor="end" fill="#6b767c">12</text>
+<line x1="64" y1="147.6" x2="936" y2="147.6" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="151.6" font-size="11" text-anchor="end" fill="#6b767c">18</text>
+<line x1="64" y1="100.8" x2="936" y2="100.8" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="104.8" font-size="11" text-anchor="end" fill="#6b767c">24</text>
+<line x1="64" y1="54.0" x2="936" y2="54.0" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="58.0" font-size="11" text-anchor="end" fill="#6b767c">30</text>
+<rect x="84.3" y="272.4" width="104.6" height="15.6" fill="#0f766e" rx="2"/>
+<text x="136.7" y="267.4" font-size="11" text-anchor="middle" fill="#334148">2</text>
+<text x="136.7" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">24–26</text>
+<rect x="229.7" y="171.0" width="104.6" height="117.0" fill="#0f766e" rx="2"/>
+<text x="282.0" y="166.0" font-size="11" text-anchor="middle" fill="#334148">15</text>
+<text x="282.0" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">26–28</text>
+<rect x="375.0" y="139.8" width="104.6" height="148.2" fill="#0f766e" rx="2"/>
+<text x="427.3" y="134.8" font-size="11" text-anchor="middle" fill="#334148">19</text>
+<text x="427.3" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">28–30</text>
+<rect x="520.3" y="85.2" width="104.6" height="202.8" fill="#0f766e" rx="2"/>
+<text x="572.7" y="80.2" font-size="11" text-anchor="middle" fill="#334148">26</text>
+<text x="572.7" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">30–32</text>
+<rect x="665.7" y="241.2" width="104.6" height="46.8" fill="#0f766e" rx="2"/>
+<text x="718.0" y="236.2" font-size="11" text-anchor="middle" fill="#334148">6</text>
+<text x="718.0" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">32–34</text>
+<rect x="811.0" y="272.4" width="104.6" height="15.6" fill="#0f766e" rx="2"/>
+<text x="863.3" y="267.4" font-size="11" text-anchor="middle" fill="#334148">2</text>
+<text x="863.3" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">34–36</text>
+<text x="500.0" y="332" font-size="12" text-anchor="middle" fill="#5d6a70">Temperature (°C)</text>
+<line x1="462.1" y1="54" x2="462.1" y2="288" stroke="#334148" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="463.7" y1="54" x2="463.7" y2="288" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="936" y="332" font-size="10.5" text-anchor="end" fill="#5d6a70">dashed: mean (dark) / median (light)</text>
+</svg><figcaption>AMC temperature (TEMP UCD), 70 valid readings.</figcaption></figure>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" font-family="DejaVu Sans, Noto Sans, Arial, sans-serif">
+<rect width="960" height="340" fill="#fbfaf7"/>
+<text x="64" y="24" font-size="16" font-weight="600" fill="#1f2a2e">RTM temperature — RTM TEMP UCD</text>
+<text x="64" y="42" font-size="12" fill="#5d6a70">n=64 · mean 34.4 °C · median 35.0 °C · range 21–45 °C · 2 °C bins</text>
+<line x1="64" y1="288.0" x2="936" y2="288.0" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="292.0" font-size="11" text-anchor="end" fill="#6b767c">0</text>
+<line x1="64" y1="241.2" x2="936" y2="241.2" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="245.2" font-size="11" text-anchor="end" fill="#6b767c">4</text>
+<line x1="64" y1="194.4" x2="936" y2="194.4" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="198.4" font-size="11" text-anchor="end" fill="#6b767c">8</text>
+<line x1="64" y1="147.6" x2="936" y2="147.6" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="151.6" font-size="11" text-anchor="end" fill="#6b767c">12</text>
+<line x1="64" y1="100.8" x2="936" y2="100.8" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="104.8" font-size="11" text-anchor="end" fill="#6b767c">16</text>
+<line x1="64" y1="54.0" x2="936" y2="54.0" stroke="#e3dfd5" stroke-width="1"/>
+<text x="56" y="58.0" font-size="11" text-anchor="end" fill="#6b767c">20</text>
+<rect x="73.4" y="276.3" width="48.3" height="11.7" fill="#b45309" rx="2"/>
+<text x="97.5" y="271.3" font-size="11" text-anchor="middle" fill="#334148">1</text>
+<text x="97.5" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">20–22</text>
+<rect x="140.5" y="288.0" width="48.3" height="0.0" fill="#b45309" rx="2"/>
+<text x="164.6" y="283.0" font-size="11" text-anchor="middle" fill="#334148">0</text>
+<text x="164.6" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">22–24</text>
+<rect x="207.5" y="288.0" width="48.3" height="0.0" fill="#b45309" rx="2"/>
+<text x="231.7" y="283.0" font-size="11" text-anchor="middle" fill="#334148">0</text>
+<text x="231.7" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">24–26</text>
+<rect x="274.6" y="264.6" width="48.3" height="23.4" fill="#b45309" rx="2"/>
+<text x="298.8" y="259.6" font-size="11" text-anchor="middle" fill="#334148">2</text>
+<text x="298.8" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">26–28</text>
+<rect x="341.7" y="217.8" width="48.3" height="70.2" fill="#b45309" rx="2"/>
+<text x="365.8" y="212.8" font-size="11" text-anchor="middle" fill="#334148">6</text>
+<text x="365.8" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">28–30</text>
+<rect x="408.8" y="229.5" width="48.3" height="58.5" fill="#b45309" rx="2"/>
+<text x="432.9" y="224.5" font-size="11" text-anchor="middle" fill="#334148">5</text>
+<text x="432.9" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">30–32</text>
+<rect x="475.9" y="159.3" width="48.3" height="128.7" fill="#b45309" rx="2"/>
+<text x="500.0" y="154.3" font-size="11" text-anchor="middle" fill="#334148">11</text>
+<text x="500.0" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">32–34</text>
+<rect x="542.9" y="124.2" width="48.3" height="163.8" fill="#b45309" rx="2"/>
+<text x="567.1" y="119.2" font-size="11" text-anchor="middle" fill="#334148">14</text>
+<text x="567.1" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">34–36</text>
+<rect x="610.0" y="100.8" width="48.3" height="187.2" fill="#b45309" rx="2"/>
+<text x="634.2" y="95.8" font-size="11" text-anchor="middle" fill="#334148">16</text>
+<text x="634.2" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">36–38</text>
+<rect x="677.1" y="229.5" width="48.3" height="58.5" fill="#b45309" rx="2"/>
+<text x="701.2" y="224.5" font-size="11" text-anchor="middle" fill="#334148">5</text>
+<text x="701.2" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">38–40</text>
+<rect x="744.2" y="264.6" width="48.3" height="23.4" fill="#b45309" rx="2"/>
+<text x="768.3" y="259.6" font-size="11" text-anchor="middle" fill="#334148">2</text>
+<text x="768.3" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">40–42</text>
+<rect x="811.2" y="288.0" width="48.3" height="0.0" fill="#b45309" rx="2"/>
+<text x="835.4" y="283.0" font-size="11" text-anchor="middle" fill="#334148">0</text>
+<text x="835.4" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">42–44</text>
+<rect x="878.3" y="264.6" width="48.3" height="23.4" fill="#b45309" rx="2"/>
+<text x="902.5" y="259.6" font-size="11" text-anchor="middle" fill="#334148">2</text>
+<text x="902.5" y="304.0" font-size="10.5" text-anchor="middle" fill="#5d6a70">44–46</text>
+<text x="500.0" y="332" font-size="12" text-anchor="middle" fill="#5d6a70">Temperature (°C)</text>
+<line x1="545.3" y1="54" x2="545.3" y2="288" stroke="#334148" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="567.1" y1="54" x2="567.1" y2="288" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="936" y="332" font-size="10.5" text-anchor="end" fill="#5d6a70">dashed: mean (dark) / median (light)</text>
+</svg><figcaption>RTM temperature (RTM TEMP UCD), 64 valid readings. Readings flagged <code>&gt;=unr</code> (no RTM) are excluded.</figcaption></figure>
+
+<h2>Summary statistics (°C)</h2>
+<table><thead><tr><th>Set</th><th>n</th><th>min</th><th>p10</th><th>p25</th><th>median</th><th>mean</th><th>p75</th><th>p90</th><th>max</th><th>std</th></tr></thead><tbody>
+<tr><td>AMC TEMP UCD</td><td>70</td><td>25.0</td><td>26.5</td><td>28.0</td><td>29.5</td><td>29.5</td><td>31.0</td><td>32.0</td><td>35.0</td><td>2.08</td></tr>
+<tr><td>RTM TEMP UCD</td><td>64</td><td>21.0</td><td>29.0</td><td>32.4</td><td>35.0</td><td>34.4</td><td>37.0</td><td>38.4</td><td>45.0</td><td>4.09</td></tr>
+<tr><td>All valid</td><td>134</td><td>21.0</td><td>27.5</td><td>29.0</td><td>31.0</td><td>31.8</td><td>34.9</td><td>37.0</td><td>45.0</td><td>4.02</td></tr>
+</tbody></table>
+
+<h2>Per crate</h2>
+<table><thead><tr><th>Crate (MCH)</th><th colspan="2">AMC temp</th><th colspan="2">RTM temp</th></tr><tr><th></th><th>n</th><th>mean / range (°C)</th><th>n</th><th>mean / range (°C)</th></tr></thead><tbody>
+<tr><td class="mono">crate1</td><td>12</td><td>30.2 / 25–35</td><td>11</td><td>36.2 / 29.5–45</td></tr>
+<tr><td class="mono">crate2</td><td>12</td><td>29.2 / 27–33</td><td>11</td><td>34.5 / 29–40.5</td></tr>
+<tr><td class="mono">crate3</td><td>11</td><td>28.8 / 26–32</td><td>10</td><td>34.2 / 21–39.5</td></tr>
+<tr><td class="mono">crate4</td><td>11</td><td>29.7 / 26.5–31.5</td><td>10</td><td>34.1 / 26.5–38.5</td></tr>
+<tr><td class="mono">crate5</td><td>12</td><td>30.0 / 27.5–33.5</td><td>11</td><td>33.0 / 27.5–38</td></tr>
+<tr><td class="mono">crate6</td><td>12</td><td>28.8 / 26–32</td><td>11</td><td>34.0 / 30–40.5</td></tr>
+</tbody></table>
+
+<h2>Data quality</h2>
+<div class="note">AMC1 RTM readings are skipped on all crates as requested (they report 0.0 C / >=unr, i.e. no RTM).</div><div class="note">2 AMC slots did not answer <code>show_sensorinfo</code> (not detected), so their RTM is unavailable too: crate3 AMC7, crate4 AMC7.</div>
+<ul>
+<li>Bins are 2 °C wide; the bars in the charts cover 24–36 °C (AMC) and 20–46 °C (RTM).</li>
+<li>Only readings with state <code>ok</code> enter the statistics and plots; every raw row is kept in the table below.</li>
+<li>Source data: <a href="temps.csv">temps.csv</a> · clean lists: <a href="amc_temps.csv">amc_temps.csv</a>, <a href="rtm_temps.csv">rtm_temps.csv</a> · AMC bins: <a href="histogram_amc.csv">histogram_amc.csv</a> · RTM bins: <a href="histogram_rtm.csv">histogram_rtm.csv</a> · all bins: <a href="histogram_all.csv">histogram_all.csv</a> · raw telnet log: <a href="raw_telnet.log">raw_telnet.log</a>.</li>
+</ul>
+
+<h2>All readings</h2>
+<table class="raw"><thead><tr><th>MCH</th><th>FRU</th><th>Slot</th><th>AMC temp (°C)</th><th>AMC state</th><th>RTM temp (°C)</th><th>RTM state</th></tr></thead><tbody>
+<tr><td class="mono">crate1</td><td>5</td><td>AMC1</td><td>30.0</td><td>ok</td><td class="miss">—</td><td>>=unr</td></tr>
+<tr><td class="mono">crate1</td><td>6</td><td>AMC2</td><td>34.0</td><td>ok</td><td>36.0</td><td>ok</td></tr>
+<tr><td class="mono">crate1</td><td>7</td><td>AMC3</td><td>28.5</td><td>ok</td><td>35.0</td><td>ok</td></tr>
+<tr><td class="mono">crate1</td><td>8</td><td>AMC4</td><td>31.0</td><td>ok</td><td>29.5</td><td>ok</td></tr>
+<tr><td class="mono">crate1</td><td>9</td><td>AMC5</td><td>30.0</td><td>ok</td><td>33.0</td><td>ok</td></tr>
+<tr><td class="mono">crate1</td><td>10</td><td>AMC6</td><td>31.5</td><td>ok</td><td>38.0</td><td>ok</td></tr>
+<tr><td class="mono">crate1</td><td>11</td><td>AMC7</td><td>35.0</td><td>ok</td><td>36.0</td><td>ok</td></tr>
+<tr><td class="mono">crate1</td><td>12</td><td>AMC8</td><td>31.0</td><td>ok</td><td>33.5</td><td>ok</td></tr>
+<tr><td class="mono">crate1</td><td>13</td><td>AMC9</td><td>25.5</td><td>ok</td><td>37.0</td><td>ok</td></tr>
+<tr><td class="mono">crate1</td><td>14</td><td>AMC10</td><td>31.5</td><td>ok</td><td>45.0</td><td>ok</td></tr>
+<tr><td class="mono">crate1</td><td>15</td><td>AMC11</td><td>25.0</td><td>ok</td><td>44.0</td><td>ok</td></tr>
+<tr><td class="mono">crate1</td><td>16</td><td>AMC12</td><td>30.0</td><td>ok</td><td>31.5</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>5</td><td>AMC1</td><td>31.5</td><td>ok</td><td class="miss">—</td><td>>=unr</td></tr>
+<tr><td class="mono">crate2</td><td>6</td><td>AMC2</td><td>27.5</td><td>ok</td><td>30.0</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>7</td><td>AMC3</td><td>28.0</td><td>ok</td><td>33.0</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>8</td><td>AMC4</td><td>27.5</td><td>ok</td><td>39.5</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>9</td><td>AMC5</td><td>32.0</td><td>ok</td><td>34.0</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>10</td><td>AMC6</td><td>27.5</td><td>ok</td><td>37.0</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>11</td><td>AMC7</td><td>29.0</td><td>ok</td><td>33.0</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>12</td><td>AMC8</td><td>27.0</td><td>ok</td><td>40.5</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>13</td><td>AMC9</td><td>33.0</td><td>ok</td><td>34.0</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>14</td><td>AMC10</td><td>27.5</td><td>ok</td><td>29.0</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>15</td><td>AMC11</td><td>30.0</td><td>ok</td><td>34.0</td><td>ok</td></tr>
+<tr><td class="mono">crate2</td><td>16</td><td>AMC12</td><td>30.5</td><td>ok</td><td>35.0</td><td>ok</td></tr>
+<tr><td class="mono">crate3</td><td>5</td><td>AMC1</td><td>30.5</td><td>ok</td><td class="miss">—</td><td>>=unr</td></tr>
+<tr><td class="mono">crate3</td><td>6</td><td>AMC2</td><td>27.0</td><td>ok</td><td>33.0</td><td>ok</td></tr>
+<tr><td class="mono">crate3</td><td>7</td><td>AMC3</td><td>26.0</td><td>ok</td><td>35.5</td><td>ok</td></tr>
+<tr><td class="mono">crate3</td><td>8</td><td>AMC4</td><td>29.0</td><td>ok</td><td>37.5</td><td>ok</td></tr>
+<tr><td class="mono">crate3</td><td>9</td><td>AMC5</td><td>29.5</td><td>ok</td><td>36.5</td><td>ok</td></tr>
+<tr><td class="mono">crate3</td><td>10</td><td>AMC6</td><td>32.0</td><td>ok</td><td>39.5</td><td>ok</td></tr>
+<tr><td class="mono">crate3</td><td>11</td><td>AMC7</td><td class="miss">—</td><td>not detected</td><td class="miss">—</td><td>not detected</td></tr>
+<tr><td class="mono">crate3</td><td>12</td><td>AMC8</td><td>31.5</td><td>ok</td><td>29.0</td><td>ok</td></tr>
+<tr><td class="mono">crate3</td><td>13</td><td>AMC9</td><td>30.0</td><td>ok</td><td>36.0</td><td>ok</td></tr>
+<tr><td class="mono">crate3</td><td>14</td><td>AMC10</td><td>26.0</td><td>ok</td><td>37.0</td><td>ok</td></tr>
+<tr><td class="mono">crate3</td><td>15</td><td>AMC11</td><td>29.0</td><td>ok</td><td>37.0</td><td>ok</td></tr>
+<tr><td class="mono">crate3</td><td>16</td><td>AMC12</td><td>26.5</td><td>ok</td><td>21.0</td><td>ok</td></tr>
+<tr><td class="mono">crate4</td><td>5</td><td>AMC1</td><td>29.5</td><td>ok</td><td class="miss">—</td><td>>=unr</td></tr>
+<tr><td class="mono">crate4</td><td>6</td><td>AMC2</td><td>28.5</td><td>ok</td><td>26.5</td><td>ok</td></tr>
+<tr><td class="mono">crate4</td><td>7</td><td>AMC3</td><td>29.5</td><td>ok</td><td>36.0</td><td>ok</td></tr>
+<tr><td class="mono">crate4</td><td>8</td><td>AMC4</td><td>26.5</td><td>ok</td><td>35.5</td><td>ok</td></tr>
+<tr><td class="mono">crate4</td><td>9</td><td>AMC5</td><td>29.0</td><td>ok</td><td>28.5</td><td>ok</td></tr>
+<tr><td class="mono">crate4</td><td>10</td><td>AMC6</td><td>31.5</td><td>ok</td><td>37.5</td><td>ok</td></tr>
+<tr><td class="mono">crate4</td><td>11</td><td>AMC7</td><td class="miss">—</td><td>not detected</td><td class="miss">—</td><td>not detected</td></tr>
+<tr><td class="mono">crate4</td><td>12</td><td>AMC8</td><td>30.5</td><td>ok</td><td>38.5</td><td>ok</td></tr>
+<tr><td class="mono">crate4</td><td>13</td><td>AMC9</td><td>31.0</td><td>ok</td><td>35.0</td><td>ok</td></tr>
+<tr><td class="mono">crate4</td><td>14</td><td>AMC10</td><td>29.5</td><td>ok</td><td>37.0</td><td>ok</td></tr>
+<tr><td class="mono">crate4</td><td>15</td><td>AMC11</td><td>30.0</td><td>ok</td><td>31.0</td><td>ok</td></tr>
+<tr><td class="mono">crate4</td><td>16</td><td>AMC12</td><td>31.5</td><td>ok</td><td>36.0</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>5</td><td>AMC1</td><td>32.0</td><td>ok</td><td class="miss">—</td><td>>=unr</td></tr>
+<tr><td class="mono">crate5</td><td>6</td><td>AMC2</td><td>28.0</td><td>ok</td><td>37.0</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>7</td><td>AMC3</td><td>30.5</td><td>ok</td><td>38.0</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>8</td><td>AMC4</td><td>30.5</td><td>ok</td><td>28.0</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>9</td><td>AMC5</td><td>31.0</td><td>ok</td><td>32.0</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>10</td><td>AMC6</td><td>27.5</td><td>ok</td><td>34.5</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>11</td><td>AMC7</td><td>27.5</td><td>ok</td><td>35.5</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>12</td><td>AMC8</td><td>28.0</td><td>ok</td><td>28.5</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>13</td><td>AMC9</td><td>33.5</td><td>ok</td><td>35.5</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>14</td><td>AMC10</td><td>31.0</td><td>ok</td><td>32.5</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>15</td><td>AMC11</td><td>30.0</td><td>ok</td><td>34.0</td><td>ok</td></tr>
+<tr><td class="mono">crate5</td><td>16</td><td>AMC12</td><td>30.0</td><td>ok</td><td>27.5</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>5</td><td>AMC1</td><td>30.0</td><td>ok</td><td class="miss">—</td><td>>=unr</td></tr>
+<tr><td class="mono">crate6</td><td>6</td><td>AMC2</td><td>29.0</td><td>ok</td><td>34.5</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>7</td><td>AMC3</td><td>30.0</td><td>ok</td><td>40.5</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>8</td><td>AMC4</td><td>26.0</td><td>ok</td><td>32.5</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>9</td><td>AMC5</td><td>29.5</td><td>ok</td><td>30.0</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>10</td><td>AMC6</td><td>27.5</td><td>ok</td><td>32.0</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>11</td><td>AMC7</td><td>28.0</td><td>ok</td><td>35.0</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>12</td><td>AMC8</td><td>29.5</td><td>ok</td><td>32.5</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>13</td><td>AMC9</td><td>32.0</td><td>ok</td><td>31.0</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>14</td><td>AMC10</td><td>26.5</td><td>ok</td><td>33.0</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>15</td><td>AMC11</td><td>29.0</td><td>ok</td><td>36.5</td><td>ok</td></tr>
+<tr><td class="mono">crate6</td><td>16</td><td>AMC12</td><td>29.0</td><td>ok</td><td>37.0</td><td>ok</td></tr>
+</tbody></table>
+</main></body></html>
