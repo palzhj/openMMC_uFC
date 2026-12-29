@@ -106,7 +106,12 @@ endif()
 set(CMAKE_C_FLAGS_RELEASE "-Os" PARENT_SCOPE)
 # 20 KB SRAM: 12 KB FreeRTOS heap leaves a ~6 KB main/exception stack
 # (RENODE_SIM is a generic top-level option)
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DconfigTOTAL_HEAP_SIZE=12288 -DUSE_RAM_DIAG -DFRU_MAX_SIZE=512" PARENT_SCOPE)
+# UCD internal temperature calibration: the driver default is +6.5 C; this
+# board wants the readout 5 C higher, i.e. +11.5 C (2 LSB/C -> 23 LSB).
+# Reason: the temperature survey of 64 boards in six crates (temp_survey/
+# README.md, session-90f59f3b) found RTM TEMP UCD - TEMP UCD = mean +5.0 C,
+# median +5.25 C; the AMC reading sits ~5 C below the RTM's.
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DconfigTOTAL_HEAP_SIZE=12288 -DUSE_RAM_DIAG -DFRU_MAX_SIZE=512 -DUCD_TEMP_OFFSET_C=11.5" PARENT_SCOPE)
 if (FRU_WRITE_EEPROM)
   message(STATUS "FRU EEPROM will be written if no valid data is found!")
   set(MODULES_FLAGS "${MODULES_FLAGS} -DFRU_WRITE_EEPROM")
